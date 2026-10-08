@@ -8,7 +8,19 @@ from pathlib import Path
 sys.path.append(str(Path(__file__).resolve().parent))
 from db import DB_PATH, init_db, get_profile_from_db, load_profile_json
 
-DEFAULT_COMPANIES = ["gitlab", "hashicorp", "automattic"]
+DEFAULT_COMPANIES = ["gitlab"]
+
+# Known mappings of company slug to its active ATS source(s)
+COMPANY_BOARD_MAP = {
+    "gitlab": ["greenhouse"],
+    "hashicorp": [],
+    "automattic": [],
+    "stripe": ["greenhouse"],
+    "spotify": ["lever"],
+    "palantir": ["lever"],
+    "openai": ["ashby"],
+    "ramp": ["ashby"],
+}
 
 def fetch_greenhouse_jobs(company: str) -> list[dict]:
     """Fetch public job listings from Greenhouse API for a given company."""
@@ -125,9 +137,13 @@ def collect_and_save_jobs(companies: list[str] | None = None, include_remotive: 
     
     # 1. Collect from company boards (Greenhouse, Lever, Ashby)
     for company in companies:
-        all_jobs.extend(fetch_greenhouse_jobs(company))
-        all_jobs.extend(fetch_lever_jobs(company))
-        all_jobs.extend(fetch_ashby_jobs(company))
+        boards = COMPANY_BOARD_MAP.get(company, ["greenhouse", "lever", "ashby"])
+        if "greenhouse" in boards:
+            all_jobs.extend(fetch_greenhouse_jobs(company))
+        if "lever" in boards:
+            all_jobs.extend(fetch_lever_jobs(company))
+        if "ashby" in boards:
+            all_jobs.extend(fetch_ashby_jobs(company))
 
     # 2. Collect from Remotive category if enabled
     if include_remotive:

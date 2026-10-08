@@ -65,8 +65,23 @@
   - Implemented unit & integration test suites in [`tests/`](file:///e:/Desktop/Applivo/tests/) covering collectors, LLM service, and pipeline flows. All tests passed.
 - [x] **Task 21: Docker & Deployment**:
   - Created [`Dockerfile`](file:///e:/Desktop/Applivo/Dockerfile), [`docker-compose.yml`](file:///e:/Desktop/Applivo/docker-compose.yml), and [`requirements.txt`](file:///e:/Desktop/Applivo/requirements.txt).
+- [x] **Task 22: Migrate Gemini integration to official google-genai SDK**:
+  - Migrated from deprecated `google-generativeai` to the official `google-genai` SDK in [`src/matcher.py`](file:///e:/Desktop/Applivo/src/matcher.py) and [`services/llm_service.py`](file:///e:/Desktop/Applivo/services/llm_service.py).
+  - Configured supported `gemini-3.5-flash` model with `thinking_config=types.ThinkingConfig(thinking_budget=0)` and JSON mode.
+  - Preserved existing prompts, candidate profile resolution, fallback heuristics, and `GEMINI_API_KEY` environment variable.
+  - Updated [`requirements.txt`](file:///e:/Desktop/Applivo/requirements.txt) to `google-genai>=0.1.0`.
+  - Verified live API requests end-to-end and ensured all test suites pass.
+- [x] **Task 23: Fix invalid company/source mappings in job collectors**:
+  - Identified actual active ATS boards per target company (`gitlab` -> Greenhouse with 200+ jobs; `hashicorp` & `automattic` have no active Greenhouse/Lever/Ashby endpoints).
+  - Added `COMPANY_BOARD_MAP` routing in [`src/collector.py`](file:///e:/Desktop/Applivo/src/collector.py) to prevent probing invalid ATS endpoints.
+  - Cleaned `target_companies` in [`config/profile.json`](file:///e:/Desktop/Applivo/config/profile.json) and set `DEFAULT_COMPANIES = ["gitlab"]`.
+  - Verified collector runs cleanly without 404 warnings and all unit tests pass.
+- [x] **Task 24: Configure real resume PDF path**:
+  - Inspected `resume_path` usage in [`config/profile.json`](file:///e:/Desktop/Applivo/config/profile.json), [`src/db.py`](file:///e:/Desktop/Applivo/src/db.py), and [`src/applier.py`](file:///e:/Desktop/Applivo/src/applier.py).
+  - Verified `config/Md_Tufail_Anwar.pdf` exists and is non-empty (64KB).
+  - Confirmed profile and database correctly resolve and sync `config/Md_Tufail_Anwar.pdf`.
 
-## Current Phase: Complete (All Tasks 1–21 Complete & Verified)
+## Current Phase: Complete (All Tasks 1–24 Complete & Verified)
 
 ## Modular File Structure & CLI Capabilities
 * **Pipeline Entrypoint**: [`main.py`](file:///e:/Desktop/Applivo/main.py)

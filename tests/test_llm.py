@@ -25,6 +25,7 @@ class TestLLMService(unittest.TestCase):
         ans = answer_custom_question("What is your driver's license number?", self.profile)
         self.assertEqual(ans, "UNKNOWN")
 
+    @patch.dict("os.environ", {"GEMINI_API_KEY": ""})
     def test_score_job_with_llm_heuristic_fallback(self):
         score, cover_letter = score_job_with_llm("Senior Software Engineer", "Build backend Python microservices", self.profile)
         self.assertGreaterEqual(score, 6)

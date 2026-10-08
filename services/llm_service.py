@@ -16,12 +16,9 @@ def answer_custom_question(question: str, profile: dict) -> str:
     api_key = os.environ.get("GEMINI_API_KEY")
     if api_key:
         try:
-            import google.generativeai as genai
-            genai.configure(api_key=api_key)
-            model = genai.GenerativeModel(
-                "gemini-1.5-flash",
-                generation_config={"temperature": 0.3, "max_output_tokens": 200}
-            )
+            from google import genai
+            from google.genai import types
+            client = genai.Client(api_key=api_key)
             prompt = f"""
 Answer the following job application question strictly and ONLY using the provided candidate profile data.
 If the required information is not available in the profile, return exactly UNKNOWN without any extra text or elaboration.
@@ -32,7 +29,15 @@ CANDIDATE PROFILE:
 QUESTION:
 {question}
 """
-            res = model.generate_content(prompt)
+            res = client.models.generate_content(
+                model="gemini-3.5-flash",
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    temperature=0.3,
+                    max_output_tokens=200,
+                    thinking_config=types.ThinkingConfig(thinking_budget=0)
+                )
+            )
             answer = res.text.strip()
             if not answer or "UNKNOWN" in answer.upper():
                 return "UNKNOWN"

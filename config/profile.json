@@ -9,8 +9,8 @@
   "location_preferences": ["Remote", "New York", "San Francisco"],
   "field_preferences": ["Software Engineer", "Backend Engineer", "Full Stack Developer"],
   "resume_text": "Experienced Software Engineer proficient in Python, FastAPI, SQL, Playwright, and Cloud Architecture. 4 years of experience building scalable web applications and automation tools.",
-  "resume_path": "config/resume.pdf",
-  "target_companies": ["gitlab", "hashicorp", "automattic"],
+  "resume_path": "config/Md_Tufail_Anwar.pdf",
+  "target_companies": ["gitlab"],
   "daily_apply_limit": 20,
   "auto_mode": true
 }
