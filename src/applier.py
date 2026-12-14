@@ -1,7 +1,9 @@
 import hashlib
 import os
+import re
 import sys
 import sqlite3
+import urllib.parse
 from datetime import datetime
 from pathlib import Path
 
@@ -10,16 +12,40 @@ from db import DB_PATH, get_profile_from_db, init_db
 from notifier import notify_pending_job
 
 SCREENSHOTS_DIR = Path("screenshots")
+PHONE_INPUT = (
+    "input:is([name='phone' i], [id='phone' i], [name='phone_number' i], "
+    "[id='phone_number' i], [name='phoneNumber' i], [id='phoneNumber' i], "
+    "[type='tel'], [autocomplete~='tel' i], [autocomplete~='tel-national' i])"
+)
+PHONE_REQUIRED_REASON = "Application skipped: this form requires a valid 10-digit profile phone number."
+
+
+def has_valid_phone(phone: str | None) -> bool:
+    return isinstance(phone, str) and bool(
+        re.fullmatch(r"(?:\([0-9]{3}\)|[0-9]{3})[ .-]?[0-9]{3}[ .-]?[0-9]{4}", phone.strip())
+    )
+
+def _get_base_domain(url: str) -> str:
+    """Extract registered domain or host without leading www for redirect checking."""
+    try:
+        netloc = urllib.parse.urlparse(url).netloc.lower().split(":")[0]
+        parts = [p for p in netloc.split(".") if p != "www"]
+        return ".".join(parts[-2:]) if len(parts) >= 2 else ".".join(parts)
+    except Exception:
+        return ""
 
 def detect_custom_question(page) -> str | None:
     """Detect unhandled custom questions in inputs, textareas, and select elements."""
     standard_names = {
         "first_name", "last_name", "name", "email", "phone", "org", "company", "organization",
         "urls[linkedin]", "urls[github]", "urls[portfolio]", "urls[twitter]", "urls[other]",
-        "linkedin", "github", "website", "portfolio", "resume"
+        "linkedin", "github", "website", "portfolio", "resume",
+        "country", "location", "city", "state", "postal_code", "zip_code"
     }
     
-    elements = page.query_selector_all("textarea, select, input[type='text'], input:not([type])")
+    elements = page.query_selector_all(
+        f"textarea, select, input:is([type='text'], :not([type]), [type='search']):not({PHONE_INPUT})"
+    )
     for el in elements:
         try:
             if hasattr(el, "is_visible") and not el.is_visible():
@@ -28,10 +54,19 @@ def detect_custom_question(page) -> str | None:
             pass
         name = (el.get_attribute("name") or "").lower()
         elem_id = (el.get_attribute("id") or "").lower()
+        input_type = (el.get_attribute("type") or "").lower()
+        role = (el.get_attribute("role") or "").lower()
+
+        # Task 42: Ignore search & filter controls (search boxes, keyword/dept filters)
+        if input_type == "search" or role in {"search", "searchbox"}:
+            continue
+        if any(term in elem_id or term in name for term in ["search", "filter", "keyword"]):
+            continue
         
+        # Task 41: Standard fields (names, contact, social, resume, country/location)
         if name in standard_names or elem_id in standard_names:
             continue
-        if any(std in name or std in elem_id for std in ["linkedin", "github", "website", "portfolio"]):
+        if any(std in name or std in elem_id for std in ["linkedin", "github", "website", "portfolio", "country"]):
             continue
             
         # Extract label or question text
@@ -45,16 +80,45 @@ def detect_custom_question(page) -> str | None:
                 return (label ? label.innerText : '') || e.getAttribute('aria-label') || e.getAttribute('placeholder') || e.getAttribute('name') || '';
             }""").strip()
             if text:
-                return " ".join(text.split())[:100]
+                text_clean = " ".join(text.split())
+                text_lower = text_clean.lower().rstrip("* :")
+                # Ignore search/filter labels or placeholders
+                if text_lower in {"search", "filter", "department", "keywords", "keyword"} or text_lower.startswith("search ") or text_lower.startswith("filter "):
+                    continue
+                # Ignore simple standard location / country labels
+                if text_lower in {"country", "location", "city", "state"}:
+                    continue
+                return text_clean[:100]
         except Exception:
             pass
             
-        fallback = el.get_attribute("placeholder") or el.get_attribute("name") or el.get_attribute("id") or "Custom Question"
-        return str(fallback)[:100]
+        fallback = str(el.get_attribute("placeholder") or el.get_attribute("name") or el.get_attribute("id") or "Custom Question")
+        fallback_lower = fallback.strip().lower().rstrip("* :")
+        if fallback_lower in {"search", "filter", "department", "country", "location"} or any(t in fallback_lower for t in ["search", "filter", "keyword"]):
+            continue
+        return fallback[:100]
         
     return None
 
-def apply_to_job(job_url: str, profile: dict, dry_run: bool = False) -> tuple[str, str, str]:
+def _fill_relocating(page, selector: str, value: str) -> bool:
+    """Fill an input by selector, re-locating if DOM re-render detaches the element."""
+    el = page.query_selector(selector)
+    if not el:
+        return False
+    for attempt in range(3):
+        try:
+            el.fill(value)
+            return True
+        except Exception as exc:
+            if attempt < 2 and "not attached" in str(exc).lower():
+                el = page.wait_for_selector(selector, state="visible", timeout=5000)
+                if el:
+                    continue
+            raise
+    return False
+
+
+def apply_to_job(job_url: str, profile: dict, dry_run: bool = False, apply_method: str = "auto") -> tuple[str, str, str]:
     """
     Automate form submission for Greenhouse/Lever job postings.
     Returns tuple of (status, pending_reason, screenshot_path).
@@ -63,6 +127,10 @@ def apply_to_job(job_url: str, profile: dict, dry_run: bool = False) -> tuple[st
     url_hash = hashlib.sha256(job_url.encode("utf-8")).hexdigest()[:12]
     screenshot_path = str(SCREENSHOTS_DIR / f"app_{url_hash}.png")
     
+    # Task 47: Manual apply gate
+    if apply_method == "manual":
+        return "PENDING", "MANUAL_APPLY_REQUIRED", screenshot_path
+
     if dry_run:
         return "APPLIED", "", screenshot_path
 
@@ -77,12 +145,33 @@ def apply_to_job(job_url: str, profile: dict, dry_run: bool = False) -> tuple[st
             browser = p.chromium.launch(headless=True)
             page = browser.new_page()
             page.goto(job_url, timeout=30000)
+            try:
+                page.wait_for_load_state("networkidle", timeout=5000)
+            except Exception:
+                pass
+
+            # Task 47: External redirect check
+            job_domain = _get_base_domain(job_url)
+            curr_domain = _get_base_domain(page.url)
+            if job_domain and curr_domain and job_domain != curr_domain:
+                page.screenshot(path=screenshot_path)
+                return "PENDING", "REDIRECT_DETECTED", screenshot_path
             
             # Rule: CAPTCHA Non-Bypass -> Trigger PENDING
             if page.query_selector("iframe[src*='recaptcha'], iframe[src*='hcaptcha']"):
                 page.screenshot(path=screenshot_path)
                 return "PENDING", "CAPTCHA_DETECTED", screenshot_path
                 
+            phone = profile.get("phone")
+            editable_phone = f"{PHONE_INPUT}:enabled:not([readonly]):visible"
+            # ponytail: Check HTML/ARIA requirements. Add provider-specific checks for JS-only required fields.
+            if not has_valid_phone(phone):
+                if page.query_selector(f"{editable_phone}:is(:required, [aria-required='true' i])"):
+                    page.screenshot(path=screenshot_path)
+                    return "PENDING", PHONE_REQUIRED_REASON, screenshot_path
+            else:
+                _fill_relocating(page, editable_phone, phone.strip())
+
             # Fill standard fields if present (Greenhouse & Lever)
             full_name = f"{profile.get('first_name', '')} {profile.get('last_name', '')}".strip()
             if page.query_selector("#first_name"):
@@ -99,21 +188,38 @@ def apply_to_job(job_url: str, profile: dict, dry_run: bool = False) -> tuple[st
             elif page.query_selector("#email"):
                 page.fill("#email", profile.get("email", ""))
                 
-            if page.query_selector("input[name='phone']"):
-                page.fill("input[name='phone']", profile.get("phone", ""))
-            elif page.query_selector("#phone"):
-                page.fill("#phone", profile.get("phone", ""))
-
             company = profile.get("current_company", profile.get("company", profile.get("organization", "")))
             if company:
                 if page.query_selector("input[name='org']"):
                     page.fill("input[name='org']", company)
                 elif page.query_selector("input[name='company']"):
                     page.fill("input[name='company']", company)
+
+            # Task 41: Fill Country / Location if present (Greenhouse & Lever)
+            country = profile.get("country")
+            if not country and profile.get("location"):
+                country = profile.get("location").split(",")[-1].strip()
+            if country:
+                if page.query_selector("#country"):
+                    try:
+                        page.fill("#country", country)
+                        page.keyboard.press("Enter")
+                    except Exception:
+                        pass
+                elif page.query_selector("select[name*='country'], select#country"):
+                    try:
+                        page.select_option("select[name*='country'], select#country", label=country)
+                    except Exception:
+                        pass
                 
-            # Upload resume PDF if present
+            # Task 47: Upload resume PDF if present with accept validation
             resume_path = profile.get("resume_path")
-            if resume_path and os.path.exists(resume_path) and page.query_selector("input[type='file']"):
+            file_input = page.query_selector("input[type='file']")
+            if file_input and resume_path and os.path.exists(resume_path):
+                accept = (file_input.get_attribute("accept") or "").lower()
+                if accept and ".pdf" not in accept and "application/pdf" not in accept and "*" not in accept:
+                    page.screenshot(path=screenshot_path)
+                    return "PENDING", "RESUME_FORMAT_REJECTED", screenshot_path
                 page.set_input_files("input[type='file']", resume_path)
                 
             # Detect unhandled custom questions -> Trigger PENDING
@@ -125,8 +231,15 @@ def apply_to_job(job_url: str, profile: dict, dry_run: bool = False) -> tuple[st
             # Pre-submission Screenshot per Rule
             page.screenshot(path=screenshot_path)
             
-            # Submit form if not dry run (Greenhouse & Lever)
-            submit_btn = page.query_selector("#submit_app, #btn-submit, button[data-qa='btn-submit'], button[type='submit']")
+            # Submit form if not dry run (Greenhouse & Lever & Ashby)
+            submit_btn = page.query_selector(
+                "#submit_app, #btn-submit, "
+                "button[data-qa='btn-submit'], "
+                "button[type='submit'], "
+                "button[data-testid='submit-application-button'], "
+                "[role='button'][aria-label*='Submit'], "
+                "[role='button'][aria-label*='Apply']"
+            )
             if submit_btn:
                 submit_btn.click()
                 try:
@@ -173,15 +286,23 @@ def process_queued_applications(db_path: Path = DB_PATH, dry_run: bool = True) -
             return 0
         
         queued = conn.execute("""
-            SELECT a.id, a.job_id, a.retry_count, j.url, j.company, j.title
+            SELECT a.id, a.job_id, a.retry_count, j.url, j.company, j.title, j.source, j.apply_method
             FROM applications a
             JOIN jobs j ON a.job_id = j.id
             WHERE a.status IN ('QUEUED', 'FAILED') AND (a.retry_count < 2 OR a.retry_count IS NULL)
-            LIMIT ?
-        """, (remaining,)).fetchall()
+        """).fetchall()
         
         for app in queued:
-            status, reason, ss_path = apply_to_job(app["url"], profile, dry_run=dry_run)
+            if remaining == 0:
+                break
+            app_method = app["apply_method"] or "auto"
+            if app_method == "manual" and (app["source"] or "").lower() in ("greenhouse", "lever"):
+                app_method = "auto"
+            status, reason, ss_path = apply_to_job(app["url"], profile, dry_run=dry_run, apply_method=app_method)
+            if status == "PENDING" and reason == PHONE_REQUIRED_REASON:
+                print(f"Warning: {app['company']} - {app['title']}: {reason}")
+            else:
+                remaining -= 1
             current_retry = (app["retry_count"] or 0)
             
             if status == "FAILED":

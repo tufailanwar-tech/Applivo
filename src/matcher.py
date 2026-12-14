@@ -1,5 +1,6 @@
 import os
 import sys
+import re
 import json
 import sqlite3
 import uuid
@@ -9,18 +10,49 @@ sys.path.append(str(Path(__file__).resolve().parent))
 from db import DB_PATH, get_profile_from_db, init_db
 
 _GENAI_WARNED = False
+_JEV_WARNED = False
+INTERNSHIP_PATTERN = re.compile(r"\b(intern|internship|co-op|coop|trainee|student)s?\b", re.IGNORECASE)
 
 def score_job_with_llm(job_title: str, job_desc: str, profile: dict) -> tuple[int, str]:
     """Score job alignment from 0-10 and generate cover letter text."""
-    global _GENAI_WARNED
-    api_key = os.environ.get("GEMINI_API_KEY")
+    # ponytail: Jev is primary scorer; Gemini block kept as fallback pending key migration; remove Gemini block in Task 38 cleanup.
+    global _GENAI_WARNED, _JEV_WARNED
+    jev_key = os.environ.get("JEV_API_KEY") or os.environ.get("TYPESAFE_API_KEY")
+    gemini_key = os.environ.get("GEMINI_API_KEY")
     resume_text = profile.get("resume_text", "")
     
-    if api_key:
+    # 1. Primary path: Jev (TypeSafe AI System One decision model)
+    if jev_key:
+        try:
+            from typesafe_sdk import TypeSafeClient, Score
+            client = TypeSafeClient(api_key=jev_key)
+            state = f"JOB TITLE: {job_title}\n\nJOB DESCRIPTION: {job_desc[:2000]}\n\nCANDIDATE RESUME: {resume_text}"
+            levels = [f"Level {i}" for i in range(1, 11)]
+            resp = client.system_one(
+                model="jev-latest",
+                state=state,
+                questions={
+                    "match_score": Score(
+                        instructions="Rate candidate match against the job on a scale from 0 to 10.",
+                        criteria=levels
+                    )
+                }
+            )
+            ans = resp.answers.get("match_score")
+            if ans and hasattr(ans, "score"):
+                score_val = max(0, min(10, int(round(ans.score))))
+                return score_val, ""
+        except Exception as e:
+            if not _JEV_WARNED:
+                print(f"Jev decision API warning (using fallback): {e}")
+                _JEV_WARNED = True
+
+    # 2. Secondary fallback: Gemini
+    if gemini_key:
         try:
             from google import genai
             from google.genai import types
-            client = genai.Client(api_key=api_key)
+            client = genai.Client(api_key=gemini_key)
             
             prompt = f"""
             Score how well this candidate matches this job on a scale from 0 to 10.
@@ -119,6 +151,43 @@ QUESTION:
 
     return "UNKNOWN"
 
+def is_internship_role(job_title: str, job_desc: str, profile: dict) -> bool:
+    """
+    Check if a job is an internship/intern role suitable for a student or fresher.
+    Uses Jev Noul (Yes/No) decision model as primary path.
+    Passthrough (True) if profile employment_type is not 'internship'.
+    """
+    emp_type = (profile.get("employment_type") or "").strip().lower()
+    if emp_type != "internship":
+        return True
+
+    jev_key = os.environ.get("JEV_API_KEY") or os.environ.get("TYPESAFE_API_KEY")
+    if jev_key:
+        try:
+            from typesafe_sdk import TypeSafeClient, Noul
+            client = TypeSafeClient(api_key=jev_key)
+            state = f"JOB TITLE: {job_title}\n\nJOB DESCRIPTION (EXCERPT): {job_desc[:500]}"
+            resp = client.system_one(
+                model="jev-latest",
+                state=state,
+                questions={
+                    "is_intern": Noul(
+                        instructions="Is this job an internship, co-op, or intern role suitable for a student or fresh graduate?"
+                    )
+                }
+            )
+            ans = resp.answers.get("is_intern")
+            if ans and hasattr(ans, "noul"):
+                val = ans.noul
+                if isinstance(val, (int, float)):
+                    return val >= 0.5
+                return bool(val)
+        except Exception as e:
+            print(f"Jev intern gate warning (using keyword fallback): {e}")
+
+    # Fallback keyword heuristic using word-boundary matching to avoid false positives (e.g., 'Internal')
+    return bool(INTERNSHIP_PATTERN.search(f"{job_title} {job_desc[:300]}"))
+
 def process_unscored_jobs(db_path: Path = DB_PATH, min_score: int = 6) -> int:
     """Score all un-scored jobs in SQLite database and populate applications queue."""
     init_db(db_path)
@@ -128,25 +197,65 @@ def process_unscored_jobs(db_path: Path = DB_PATH, min_score: int = 6) -> int:
         return 0
         
     scored_count = 0
-    with sqlite3.connect(db_path) as conn:
+    conn = sqlite3.connect(db_path)
+    try:
         conn.row_factory = sqlite3.Row
-        unscored = conn.execute("""
-            SELECT j.id, j.title, j.description 
+        emp_type = (profile.get("employment_type") or "").strip().lower()
+        order_clause = ""
+        if emp_type == "internship":
+            order_clause = """
+                ORDER BY CASE 
+                    WHEN LOWER(j.title) LIKE '%intern%' 
+                      OR LOWER(j.title) LIKE '%co-op%' 
+                      OR LOWER(j.title) LIKE '%coop%' 
+                      OR LOWER(j.title) LIKE '%trainee%'
+                      OR LOWER(j.title) LIKE '%student%' THEN 0 
+                    ELSE 1 
+                END, j.id
+            """
+        unscored = conn.execute(f"""
+            SELECT j.id, j.title, j.description, j.company, j.location, j.location_bucket
             FROM jobs j 
             LEFT JOIN applications a ON j.id = a.job_id 
             WHERE a.id IS NULL
+            {order_clause}
             LIMIT 50
         """).fetchall()
+        allowed_buckets = {str(b).strip().lower() for b in (profile.get("location_buckets") or ["india", "remote"])}
         
         for job in unscored:
-            score, cover_letter = score_job_with_llm(job["title"], job["description"] or "", profile)
-            status = "QUEUED" if score >= min_score else "SCORED"
+            title = job["title"]
+            desc = job["description"] or ""
+            company = job["company"] if "company" in job.keys() else ""
+
+            # Check intern gate if candidate seeks internships
+            if not is_internship_role(title, desc, profile):
+                app_id = str(uuid.uuid4())
+                conn.execute("""
+                    INSERT INTO applications (id, job_id, status, score, cover_letter)
+                    VALUES (?, ?, ?, ?, ?)
+                """, (app_id, job["id"], "SKIPPED_NOT_INTERN", 0, ""))
+                
+                # Log to failures.log
+                log_dir = Path(__file__).resolve().parent.parent / "logs"
+                log_dir.mkdir(exist_ok=True)
+                with open(log_dir / "failures.log", "a", encoding="utf-8") as f:
+                    f.write(f"SKIPPED_NOT_INTERN | {job['id']} | {title} | {company}\n")
+                continue
+
+            score, cover_letter = score_job_with_llm(title, desc, profile)
+            from collector import classify_location_bucket
+            bucket = (job["location_bucket"] or "").strip().lower() or classify_location_bucket(job["location"])
+            status = "QUEUED" if (score >= min_score and bucket in allowed_buckets) else "SCORED"
             app_id = str(uuid.uuid4())
             conn.execute("""
                 INSERT INTO applications (id, job_id, status, score, cover_letter)
                 VALUES (?, ?, ?, ?, ?)
             """, (app_id, job["id"], status, score, cover_letter))
             scored_count += 1
+        conn.commit()
+    finally:
+        conn.close()
             
     return scored_count
 

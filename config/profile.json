@@ -1,16 +1,48 @@
 {
-  "first_name": "Jane",
-  "last_name": "Doe",
-  "email": "jane.doe@example.com",
-  "phone": "+1234567890",
-  "linkedin_url": "https://linkedin.com/in/janedoe",
-  "github_url": "https://github.com/janedoe",
-  "portfolio_url": "https://janedoe.dev",
-  "location_preferences": ["Remote", "New York", "San Francisco"],
-  "field_preferences": ["Software Engineer", "Backend Engineer", "Full Stack Developer"],
-  "resume_text": "Experienced Software Engineer proficient in Python, FastAPI, SQL, Playwright, and Cloud Architecture. 4 years of experience building scalable web applications and automation tools.",
-  "resume_path": "config/Md_Tufail_Anwar.pdf",
-  "target_companies": ["gitlab"],
+  "first_name": "Riya",
+  "last_name": "Mehta",
+  "email": "riya.mehta@example.com",
+  "phone": "888232235689",
+  "github_url": "https://github.com/tufailanwar-tech",
+  "linkedin_url": "",
+  "portfolio_url": "",
+  "location": "Marketing and Business Operations\nVadodara, Gujarat",
+  "college": "",
+  "college_location": "",
+  "education": "Bachelor of Business Administration",
+  "graduation_year": "2024",
+  "has_experience": true,
+  "experience_years": null,
+  "experience_role": "",
+  "experience_details": "",
+  "projects": "Projects\nCampus Event Promotion | Student Management Club\n- Coordinated a four-person team, maintained a project budget, and tracked 85 registrations\nin Google Sheets.\nConsumer Preference Survey | BBA Coursework\n- Designed a survey, analyzed 60 responses using pivot tables, and presented findings in\nPowerPoint.\nSkills\nMicrosoft Excel (pivot tables, XLOOKUP), Google Sheets, PowerPoint, market resea",
+  "project_list": [],
+  "skills": [],
+  "technologies": [],
+  "preferred_roles": [
+    "Software Engineer"
+  ],
+  "field_preferences": [
+    "Software Engineer"
+  ],
+  "preferred_locations": [
+    "Remote"
+  ],
+  "location_preferences": [
+    "Remote"
+  ],
+  "work_modes": [
+    "remote",
+    "hybrid",
+    "onsite"
+  ],
+  "work_preference": "remote",
+  "employment_type": "full-time",
+  "target_companies": [
+    "gitlab"
+  ],
   "daily_apply_limit": 20,
-  "auto_mode": true
+  "auto_mode": true,
+  "resume_text": "Riya Mehta\nBBA Student | Marketing and Business Operations\nVadodara, Gujarat, India | riya.mehta@example.com | +91 00000 00000\nProfile\nThird-year BBA student seeking a marketing or business operations internship. Comfortable\nwith survey analysis, Excel reporting, and coordinating campus events.\nEducation\nBachelor of Business Administration (BBA)\nExample School of Management, Vadodara | 2024-2027 | CGPA 8.2/10\nCoursework in marketing management, business statistics, and operations management.\nExperience\nMarketing Intern | Example Retail Studio\nVadodara, Gujarat | May 2026 - Jul 2026\n- Built a weekly Excel dashboard to track campaign reach, inquiries, and conversions across\nthree channels.\n- Categorized 120 customer feedback responses and presented three recurring issues to the\nmarketing team.\n- Compared competitor pricing and prepared a summary for the monthly campaign planning\nmeeting.\nProjects\nCampus Event Promotion | Student Management Club\n- Coordinated a four-person team, maintained a project budget, and tracked 85 registrations\nin Google Sheets.\nConsumer Preference Survey | BBA Coursework\n- Designed a survey, analyzed 60 responses using pivot tables, and presented findings in\n",
+  "resume_path": "config/applivo-management-test-resume.pdf"
 }

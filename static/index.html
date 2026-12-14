@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Applivo — AI Job Application Autopilot</title>
+  <meta name="description" content="Applivo discovers relevant opportunities, matches your profile using intelligent AI scoring, and automates job applications across Greenhouse, Lever, and Ashby boards.">
+  <meta property="og:title" content="Applivo — AI Job Application Autopilot">
+  <meta property="og:description" content="Let AI apply. You focus on getting hired. Autopilot job search and application engine with human-in-the-loop oversight.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0369A1">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<!-- ========================================
+     NAVIGATION
+     ======================================== -->
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" aria-label="Applivo Home">
+      <span class="logo-mark">A</span>
+      <span class="logo-text">APPL<em>IV</em>O</span>
+    </a>
+    <div class="nav-links" id="nav-links">
+      <a href="#experience">The experience</a>
+      <a href="#workflow">How it works</a>
+      <a href="#control">Your controls</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-right">
+      <a href="/login" class="btn-pill-primary">Launch Applivo <span class="arrow">→</span></a>
+    </div>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ========================================
+     HERO
+     ======================================== -->
+<section class="hero" id="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <!-- Left Hero Column -->
+      <div class="hero-content reveal">
+        <div class="section-eyebrow">// YOUR NEXT CHAPTER, BEAUTIFULLY</div>
+        <h1 class="hero-headline">
+          LET AI APPLY.<br>
+          YOU FOCUS ON<br>
+          <span class="text-accent">GETTING HIRED.</span>
+        </h1>
+        <p class="hero-description">
+          Applivo discovers relevant opportunities, understands your profile, and automates the repetitive work between finding a job and submitting an application.
+        </p>
+        <div class="hero-buttons">
+          <a href="/login" class="btn-primary" id="hero-launch">Launch Applivo <span class="arrow">→</span></a>
+          <a href="/dashboard" class="btn-secondary">Explore Dashboard</a>
+        </div>
+        <p class="hero-trust">
+          <span class="trust-dot"></span>
+          Your profile. Your rules. Your final say.
+        </p>
+      </div>
+
+      <!-- Right Hero Column (Static AI Companion + Animated Orbit UI Cards) -->
+      <div class="hero-visual reveal">
+        <div class="hero-companion-wrapper">
+          <!-- Top: Animated Job Opportunity Card -->
+          <div class="orbit-card orbit-job-top">
+            <div class="orbit-card-badge">GitLab Opportunity</div>
+            <div class="orbit-card-title">Senior Product Designer</div>
+            <div class="orbit-card-meta">Remote • Full-time</div>
+            <div class="orbit-match-row">
+              <span class="orbit-match-badge-pill">⚡ 94% Match</span>
+              <a href="/dashboard/jobs" class="orbit-btn-sm">View Details →</a>
+            </div>
+          </div>
+
+          <!-- Center: Static Character Image (Completely Still) -->
+          <div class="hero-companion-figure">
+            <img src="/static/images/ai_companion.jpg" alt="Applivo AI Career Companion" class="hero-companion-img" loading="eager">
+          </div>
+          
+          <!-- Bottom Left: Animated AI Companion Status Card -->
+          <div class="orbit-card orbit-status-panel">
+            <div class="status-panel-head">
+              <span>AI Companion Status</span>
+              <span class="status-live-pulse" title="Live Autopilot Active"></span>
+            </div>
+            <div class="status-panel-section">
+              <div class="status-section-title">OPPORTUNITIES UNDERSTOOD</div>
+              <div class="status-item"><span class="status-check">✓</span> Resume analyzed</div>
+              <div class="status-item"><span class="status-check">✓</span> Score matched</div>
+              <div class="status-item"><span class="status-check">✓</span> Rules active</div>
+            </div>
+            <div class="status-panel-section">
+              <div class="status-section-title">APPLICATION PREPARED</div>
+              <div class="status-item"><span class="status-check">✓</span> Resume ready</div>
+              <div class="status-item"><span class="status-check">✓</span> Cover letter generated</div>
+              <div class="status-item"><span class="status-check">✓</span> Auto-fill enabled</div>
+            </div>
+            <div class="status-panel-footer">
+              <div class="status-section-title">READY TO APPLY</div>
+              <a href="/dashboard" class="status-apply-btn">Apply Automatically →</a>
+            </div>
+          </div>
+
+          <!-- Bottom Right: Animated Profile & Application Workflow Cards -->
+          <div class="orbit-card orbit-workflow-panel">
+            <div class="wf-panel-title">Active Queue</div>
+            <div class="wf-company-item">
+              <div class="wf-company-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"></path><path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"></path><path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z"></path><path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z"></path><path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"></path></svg>
+              </div>
+              <div class="wf-company-info">
+                <strong>Figma</strong>
+                <span>UI Designer</span>
+              </div>
+              <span class="wf-badge-match">92%</span>
+            </div>
+            <div class="wf-company-item">
+              <div class="wf-company-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="20" x2="20" y2="4"></line><polyline points="14 4 20 4 20 10"></polyline></svg>
+              </div>
+              <div class="wf-company-info">
+                <strong>Linear</strong>
+                <span>Frontend Eng</span>
+              </div>
+              <span class="wf-badge-match">89%</span>
+            </div>
+            <div class="wf-company-item">
+              <div class="wf-company-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+              </div>
+              <div class="wf-company-info">
+                <strong>Notion</strong>
+                <span>Design Systems</span>
+              </div>
+              <span class="wf-badge-match">95%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================
+     WORKFLOW STRIP
+     ======================================== -->
+<section class="workflow-strip" id="workflow">
+  <div class="container">
+    <div class="workflow-bar reveal">
+      <div class="workflow-step-item">
+        <div class="wf-num">01</div>
+        <div class="wf-text">
+          <strong>Discover</strong>
+          <span>Find relevant opportunities</span>
+        </div>
+      </div>
+      <div class="workflow-step-item">
+        <div class="wf-num">02</div>
+        <div class="wf-text">
+          <strong>Understand</strong>
+          <span>AI analyzes job fit</span>
+        </div>
+      </div>
+      <div class="workflow-step-item">
+        <div class="wf-num">03</div>
+        <div class="wf-text">
+          <strong>Prepare</strong>
+          <span>We handle repetitive work</span>
+        </div>
+      </div>
+      <div class="workflow-step-item">
+        <div class="wf-num">04</div>
+        <div class="wf-text">
+          <strong>Apply</strong>
+          <span>Submit applications on autopilot</span>
+        </div>
+      </div>
+      <div class="workflow-powered">
+        <span class="powered-title">Powered by AI</span>
+        <span class="powered-sub">Controlled by you</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================
+     PROBLEM & FEATURES SECTION
+     ======================================== -->
+<section class="section-problem" id="experience">
+  <div class="container">
+    <div class="section-header-split reveal">
+      <div>
+        <div class="section-eyebrow">// THE PROBLEM</div>
+        <h2 class="section-headline">
+          <span>Less busywork.</span>
+          <span>More possibility.</span>
+        </h2>
+      </div>
+      <div class="section-header-right">
+        <p class="section-subtext">One dashboard replaces hours of manual work so you can focus on what truly matters.</p>
+      </div>
+    </div>
+
+    <div class="features-grid reveal">
+      <div class="feature-card stagger-child">
+        <div class="feature-card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </div>
+        <h3 class="feature-card-title">Find your signal.</h3>
+        <p class="feature-card-desc">We scour thousands of opportunities across top companies, so you don't have to.</p>
+      </div>
+      <div class="feature-card stagger-child">
+        <div class="feature-card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+        </div>
+        <h3 class="feature-card-title">Know your fit.</h3>
+        <p class="feature-card-desc">A straightforward match score so you know where you're a strong match.</p>
+      </div>
+      <div class="feature-card stagger-child">
+        <div class="feature-card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+        </div>
+        <h3 class="feature-card-title">Skip the repetition.</h3>
+        <p class="feature-card-desc">We'll auto-fill forms, custom questions and follow-ups intelligently.</p>
+      </div>
+      <div class="feature-card stagger-child">
+        <div class="feature-card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg>
+        </div>
+        <h3 class="feature-card-title">Move forward.</h3>
+        <p class="feature-card-desc">Track every application and focus on your next high-impact conversation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================
+     OPPORTUNITY RADAR & NEXT ROLE SECTION
+     ======================================== -->
+<section class="section-radar" id="radar">
+  <div class="container">
+    <div class="grid-2col reveal">
+      <!-- Left: Opportunity Radar Card -->
+      <div class="radar-container-card">
+        <div class="radar-card-header">
+          <div class="radar-title-row">
+            <h3 class="radar-title">⚡ Opportunity Radar</h3>
+            <span class="badge-live-count">● 12 new</span>
+          </div>
+          <div class="radar-filter-pills">
+            <button class="radar-filter-pill active" data-filter="all">All</button>
+            <button class="radar-filter-pill" data-filter="high-match">High Match</button>
+            <button class="radar-filter-pill" data-filter="remote">Remote</button>
+            <button class="radar-filter-pill" data-filter="full-time">Full-time</button>
+          </div>
+        </div>
+
+        <div class="radar-jobs-list" id="radar-jobs-list">
+          <!-- Real jobs populated from API, or curated default list -->
+          <div class="radar-job-row" data-tags="high-match remote full-time">
+            <div class="radar-job-logo">🦊</div>
+            <div class="radar-job-info">
+              <div class="radar-company">GitLab</div>
+              <div class="radar-role">Senior Product Designer</div>
+              <div class="radar-meta">Remote • Full-time</div>
+            </div>
+            <div class="radar-match-badge">
+              <span class="radar-match-num" data-count="94">94</span>
+              <span class="radar-match-pct">%</span>
+            </div>
+          </div>
+
+          <div class="radar-job-row" data-tags="high-match remote full-time">
+            <div class="radar-job-logo">📐</div>
+            <div class="radar-job-info">
+              <div class="radar-company">Linear</div>
+              <div class="radar-role">Product Designer</div>
+              <div class="radar-meta">Remote • Full-time</div>
+            </div>
+            <div class="radar-match-badge">
+              <span class="radar-match-num" data-count="91">91</span>
+              <span class="radar-match-pct">%</span>
+            </div>
+          </div>
+
+          <div class="radar-job-row" data-tags="high-match full-time">
+            <div class="radar-job-logo">📝</div>
+            <div class="radar-job-info">
+              <div class="radar-company">Notion</div>
+              <div class="radar-role">UX Designer</div>
+              <div class="radar-meta">San Francisco • Full-time</div>
+            </div>
+            <div class="radar-match-badge">
+              <span class="radar-match-num" data-count="87">87</span>
+              <span class="radar-match-pct">%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="radar-card-footer">
+          <a href="/dashboard/jobs" class="radar-view-more">View more opportunities ↓</a>
+        </div>
+      </div>
+
+      <!-- Right: Next Role Explanation -->
+      <div class="next-role-content">
+        <div class="section-eyebrow">// REAL-TIME</div>
+        <h2 class="section-headline">
+          <span>Your next role.</span>
+          <span>Not the whole internet.</span>
+        </h2>
+        <p class="section-subtext">We cut the noise and bring you opportunities that actually match your profile, skills and goals.</p>
+        
+        <div class="editorial-checklist">
+          <div class="checklist-row">
+            <span class="check-icon-orange">✓</span>
+            <span>Curated from top companies, not random listings</span>
+          </div>
+          <div class="checklist-row">
+            <span class="check-icon-orange">✓</span>
+            <span>Filtered by your skills, preferences and experience</span>
+          </div>
+          <div class="checklist-row">
+            <span class="check-icon-orange">✓</span>
+            <span>Higher match rate, less irrelevant results</span>
+          </div>
+          <div class="checklist-row">
+            <span class="check-icon-orange">✓</span>
+            <span>Fresh opportunities added every day</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================
+     SMART MATCHING SECTION
+     ======================================== -->
+<section class="section-matching" id="matching">
+  <div class="container">
+    <div class="grid-2col reveal">
+      <!-- Left Column: Match description -->
+      <div class="matching-left">
+        <div class="section-eyebrow">// SMART MATCHING</div>
+        <h2 class="section-headline">
+          <span>A match score.</span>
+          <span>With a reason behind it.</span>
+        </h2>
+        <p class="section-subtext">Understand exactly why a role is a good fit and what to improve. Our AI analysis gives you a clear breakdown, not a black box.</p>
+        
+        <div class="callout-card-orange">
+          <div class="callout-icon">💡</div>
+          <div class="callout-text">See strengths, gaps and a personalized recommendation for every opportunity.</div>
+        </div>
+      </div>
+
+      <!-- Right Column: Match insight card -->
+      <div class="matching-right">
+        <div class="match-insight-card">
+          <div class="match-card-top">
+            <div class="match-circle-score">
+              <span class="match-score-big" data-count="94">94</span>
+              <span class="match-score-tag">MATCH</span>
+            </div>
+            <div class="match-role-header">
+              <h3 class="match-role-title">Senior Product Designer</h3>
+              <div class="match-role-sub">GitLab • Remote • Full-time</div>
+            </div>
+          </div>
+
+          <div class="match-tabs-bar">
+            <button class="match-tab-btn active">Match Insights</button>
+            <button class="match-tab-btn">Skills Breakdown</button>
+            <button class="match-tab-btn">Job Details</button>
+          </div>
+
+          <div class="match-skills-list">
+            <div class="match-skill-item">
+              <div class="skill-name-row">
+                <span>Product Design</span>
+                <span class="skill-pct">95%</span>
+              </div>
+              <div class="skill-track"><div class="skill-bar-fill" data-width="95%"></div></div>
+            </div>
+            <div class="match-skill-item">
+              <div class="skill-name-row">
+                <span>Design Systems</span>
+                <span class="skill-pct">92%</span>
+              </div>
+              <div class="skill-track"><div class="skill-bar-fill" data-width="92%"></div></div>
+            </div>
+            <div class="match-skill-item">
+              <div class="skill-name-row">
+                <span>User Research</span>
+                <span class="skill-pct">88%</span>
+              </div>
+              <div class="skill-track"><div class="skill-bar-fill" data-width="88%"></div></div>
+            </div>
+          </div>
+
+          <div class="match-verdict-box">
+            <span class="verdict-icon">✓</span>
+            <div>
+              <strong>Very strong match</strong>
+              <p>You have the right skills and experience for this role.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================
+     PROFILE SECTION
+     ======================================== -->
+<section class="section-profile" id="profile">
+  <div class="container">
+    <div class="grid-2col reveal">
+      <!-- Left Column: Composite Profile Card -->
+      <div class="profile-composite-card">
+        <div class="profile-resume-sheet">
+          <div class="resume-sheet-header">
+            <strong>Alex Morgan</strong>
+            <span>Product Designer</span>
+          </div>
+          <div class="resume-sheet-timeline">
+            <div class="sheet-job">
+              <strong>Senior Product Designer</strong>
+              <span>Linear • 2022 - Present</span>
+            </div>
+            <div class="sheet-job">
+              <strong>Product Designer</strong>
+              <span>Notion • 2020 - 2022</span>
+            </div>
+            <div class="sheet-job">
+              <strong>UI/UX Designer</strong>
+              <span>Figma • 2018 - 2020</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-meta-panel">
+          <div class="section-eyebrow">// YOUR PROFILE</div>
+          <h3 class="profile-panel-title">Not just a file.<br>Your professional context.</h3>
+          <div class="profile-tag-list">
+            <span class="profile-tag-pill">🛠 Skills and experience</span>
+            <span class="profile-tag-pill">🐙 Projects and GitHub</span>
+            <span class="profile-tag-pill">🎯 Preferences and goals</span>
+            <span class="profile-tag-pill">💼 Work style and location</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Profile Explanation -->
+      <div class="profile-right-content">
+        <div class="section-eyebrow">// ONE PROFILE</div>
+        <h2 class="section-headline">
+          <span>One profile.</span>
+          <span>A more personal autopilot.</span>
+        </h2>
+        <p class="section-subtext">Your resume, experience and preferences become the sources of truth. Applivo understands you, so every application feels more relevant.</p>
+
+        <div class="editorial-checklist">
+          <div class="checklist-row">
+            <span class="check-icon-orange">✓</span>
+            <span>Possible match based on role preferences</span>
+          </div>
+          <div class="checklist-row">
+            <span class="check-icon-orange">✓</span>
+            <span>Skills and career goals taken into account</span>
+          </div>
+          <div class="checklist-row">
+            <span class="check-icon-orange">✓</span>
+            <span>Works with your resume, GitHub and portfolio</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================
+     AI APPLICATION SECTION
+     ======================================== -->
+<section class="section-app-form" id="application">
+  <div class="container">
+    <div class="grid-2col reveal">
+      <!-- Left Column: Form explanation -->
+      <div class="app-form-left">
+        <div class="section-eyebrow">// AI APPLICATIONS</div>
+        <h2 class="section-headline">
+          <span>The same questions.</span>
+          <span>No more starting over.</span>
+        </h2>
+        <p class="section-subtext">Applivo answers common application questions using your profile, so you can apply faster without writing the same things over and over.</p>
+
+        <div class="editorial-checklist">
+          <div class="checklist-row">
+            <span class="check-icon-orange">✓</span>
+            <span>Auto-fills forms with your verified information</span>
+          </div>
+          <div class="checklist-row">
+            <span class="check-icon-orange">✓</span>
+            <span>Answers company-specific questions intelligently</span>
+          </div>
+          <div class="checklist-row">
+            <span class="check-icon-orange">✓</span>
+            <span>Handles common and custom question boundaries</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Form Preview Card -->
+      <div class="app-form-right">
+        <div class="app-form-card">
+          <div class="app-form-header">
+            <span class="app-form-title">Application — Orbital Labs</span>
+            <span class="app-form-edit-icon">✏️</span>
+          </div>
+
+          <div class="form-preview-field">
+            <label class="form-preview-label">Personalized cover letter sentence:</label>
+            <div class="form-preview-text">
+              "I'm excited to apply for the Senior Product Designer role at Orbital Labs. With my experience in building user-centered scalable products..."
+            </div>
+          </div>
+
+          <div class="form-preview-field">
+            <div class="field-label-split">
+              <label class="form-preview-label">Additional portfolio link</label>
+              <span class="badge-tag-auto">⚡ Auto-filled</span>
+            </div>
+            <input type="text" class="form-preview-input" value="alexmorgan.design" readonly>
+          </div>
+
+          <div class="form-preview-field">
+            <div class="field-label-split">
+              <label class="form-preview-label">Why do you want to work here? (Optional)</label>
+              <span class="badge-tag-ai">✨ Opportunity Fit</span>
+            </div>
+            <div class="form-preview-text">
+              "I'm excited about Orbital Labs' mission to make complex developer tools simple and elegant. Having worked on developer platforms..."
+            </div>
+          </div>
+
+          <div class="form-preview-field">
+            <div class="field-label-split">
+              <label class="form-preview-label">Custom portfolio materials:</label>
+              <span class="badge-tag-attached">✓ Attached</span>
+            </div>
+            <div class="form-preview-file">
+              <span>📄 alexmorgan-design.pdf</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================
+     TRACKING & FLIGHT-DECK SECTION
+     ======================================== -->
+<section class="section-flight-deck" id="tracking">
+  <div class="container">
+    <div class="section-header-split reveal">
+      <div>
+        <div class="section-eyebrow">// AFTER YOU APPLY</div>
+        <h2 class="section-headline">
+          <span>Every application.</span>
+          <span>In your orbit.</span>
+        </h2>
+        <p class="section-subtext">Know what's done, what's next and where you stand. No more spreadsheets or scattered emails — everything in one place.</p>
+      </div>
+      <div class="section-header-right">
+        <a href="/dashboard" class="btn-primary">Explore Dashboard <span class="arrow">→</span></a>
+      </div>
+    </div>
+
+    <!-- Flight-Deck Container Preview matching reference -->
+    <div class="flight-deck-card reveal">
+      <div class="flight-deck-grid">
+        <!-- Mini Sidebar -->
+        <div class="deck-sidebar">
+          <div class="deck-logo">APPL<em>IV</em>O</div>
+          <div class="deck-nav">
+            <div class="deck-nav-item active">📊 Dashboard</div>
+            <div class="deck-nav-item">🔍 Job Discovery</div>
+            <div class="deck-nav-item">🧠 AI Analysis</div>
+            <div class="deck-nav-item">📋 Applications</div>
+            <div class="deck-nav-item">👤 Your Profile</div>
+            <div class="deck-nav-item">⚙️ Settings</div>
+          </div>
+        </div>
+
+        <!-- Main Flight Deck Content -->
+        <div class="deck-main">
+          <div class="deck-top-bar">
+            <strong>Your application flight-deck</strong>
+            <div class="deck-user-pill">
+              <span>🔔</span>
+              <span>⚙️</span>
+              <span class="user-avatar">AM</span>
+            </div>
+          </div>
+
+          <!-- Stats 3-box row -->
+          <div class="deck-stats-row">
+            <div class="deck-stat-box">
+              <div class="deck-stat-num" data-count="12">12</div>
+              <div class="deck-stat-lbl">Applied</div>
+            </div>
+            <div class="deck-stat-box">
+              <div class="deck-stat-num" data-count="4">4</div>
+              <div class="deck-stat-lbl">In Review</div>
+            </div>
+            <div class="deck-stat-box">
+              <div class="deck-stat-num" data-count="3">3</div>
+              <div class="deck-stat-lbl">Interviews</div>
+            </div>
+          </div>
+
+          <!-- 2-column split inside deck -->
+          <div class="deck-split-view">
+            <!-- Applications table/list -->
+            <div class="deck-apps-list">
+              <div class="deck-app-row">
+                <span class="app-brand-icon">🦊</span>
+                <div class="app-row-info">
+                  <strong>GitLab — Senior Product Designer</strong>
+                  <span>Applied 2 days ago</span>
+                </div>
+                <span class="deck-score-pill">94%</span>
+                <span class="status-badge applied">✓ Applied</span>
+              </div>
+
+              <div class="deck-app-row">
+                <span class="app-brand-icon">📐</span>
+                <div class="app-row-info">
+                  <strong>Linear — Product Designer</strong>
+                  <span>Applied 3 days ago</span>
+                </div>
+                <span class="deck-score-pill">91%</span>
+                <span class="status-badge pending">⏳ In Review</span>
+              </div>
+
+              <div class="deck-app-row">
+                <span class="app-brand-icon">📝</span>
+                <div class="app-row-info">
+                  <strong>Notion — UX Designer</strong>
+                  <span>Applied 5 days ago</span>
+                </div>
+                <span class="deck-score-pill">87%</span>
+                <span class="status-badge applied">💬 Interview</span>
+              </div>
+
+              <div class="deck-app-row">
+                <span class="app-brand-icon">🎨</span>
+                <div class="app-row-info">
+                  <strong>Figma — Product Designer</strong>
+                  <span>Applied 1 week ago</span>
+                </div>
+                <span class="deck-score-pill">89%</span>
+                <span class="status-badge queued">📞 Screening</span>
+              </div>
+            </div>
+
+            <!-- Right Activity Feed -->
+            <div class="deck-activity-feed">
+              <h4 class="deck-feed-title">AI Activity</h4>
+              <div class="deck-feed-items">
+                <div class="feed-item">
+                  <span class="feed-dot"></span>
+                  <div class="feed-text">
+                    <span>Found 3 new opportunities</span>
+                    <small>2 min ago</small>
+                  </div>
+                </div>
+                <div class="feed-item">
+                  <span class="feed-dot"></span>
+                  <div class="feed-text">
+                    <span>Applied to GitLab</span>
+                    <small>1 hour ago</small>
+                  </div>
+                </div>
+                <div class="feed-item">
+                  <span class="feed-dot"></span>
+                  <div class="feed-text">
+                    <span>Generated cover letter</span>
+                    <small>3 hours ago</small>
+                  </div>
+                </div>
+                <div class="feed-item">
+                  <span class="feed-dot"></span>
+                  <div class="feed-text">
+                    <span>Answered custom question</span>
+                    <small>4 hours ago</small>
+                  </div>
+                </div>
+                <div class="feed-item">
+                  <span class="feed-dot"></span>
+                  <div class="feed-text">
+                    <span>Added to follow-up list</span>
+                    <small>6 hours ago</small>
+                  </div>
+                </div>
+              </div>
+              <a href="/dashboard" class="deck-feed-link">View all activity →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================
+     USER CONTROL SECTION
+     ======================================== -->
+<section class="section-control" id="control">
+  <div class="container">
+    <div class="section-header-block reveal">
+      <div class="section-eyebrow">// FULL CONTROL</div>
+      <h2 class="section-headline">
+        <span>Autopilot, not</span>
+        <span>loss of control.</span>
+      </h2>
+      <p class="section-subtext">Set your boundaries and let Applivo do the work within them. Review, adjust or take over anytime.</p>
+    </div>
+
+    <div class="control-cards-grid reveal">
+      <div class="control-action-card stagger-child">
+        <h3 class="control-card-title">Choose what moves.</h3>
+        <p class="control-card-desc">Set up custom automation preferences. Decide when to auto-apply and when to verify.</p>
+        <div class="control-card-action">
+          <div class="mini-toggle-row">
+            <div class="toggle-switch active"><div class="toggle-knob"></div></div>
+            <span>Enable automatic applications</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="control-action-card stagger-child">
+        <h3 class="control-card-title">A pause, not a guess.</h3>
+        <p class="control-card-desc">Applivo will pause and ask if something is ambiguous. You always have the final say.</p>
+        <div class="control-card-action">
+          <button class="btn-control-pause">Pause auto-apply</button>
+        </div>
+      </div>
+
+      <div class="control-action-card stagger-child">
+        <h3 class="control-card-title">See every step.</h3>
+        <p class="control-card-desc">Track your application with screenshots, detailed event history and full transparency.</p>
+        <div class="control-card-action">
+          <a href="/dashboard/applications" class="link-control-view">View activity →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================
+     FAQ SECTION
+     ======================================== -->
+<section class="section-faq" id="faq">
+  <div class="container">
+    <div class="grid-2col reveal">
+      <!-- Left column -->
+      <div class="faq-left-col">
+        <div class="section-eyebrow">// READY WHEN YOU ARE</div>
+        <h2 class="section-headline">
+          <span>Before you</span>
+          <span>launch.</span>
+        </h2>
+        <p class="section-subtext">A few things you might be wondering before getting started.</p>
+        <a href="#faq" class="faq-all-link">Read all FAQ →</a>
+      </div>
+
+      <!-- Right column: Accordions -->
+      <div class="faq-right-col">
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              Does Applivo apply without my approval?
+              <span class="faq-arrow">▾</span>
+            </button>
+            <div class="faq-answer">
+              <p>No. Applivo automates form filling and submissions strictly based on your configured profile and boundaries, pausing whenever it encounters unhandled custom questions or CAPTCHAs.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              Can it answer every application question?
+              <span class="faq-arrow">▾</span>
+            </button>
+            <div class="faq-answer">
+              <p>Applivo handles standard fields automatically and answers common questions from your profile context. Any novel or sensitive custom questions are flagged for your review.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              What does the match score actually mean?
+              <span class="faq-arrow">▾</span>
+            </button>
+            <div class="faq-answer">
+              <p>The match score reflects alignment between the job's requirements and your skills, experience, and career goals, with a clear breakdown of strengths and requirements.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              What happens if a field cannot be automated?
+              <span class="faq-arrow">▾</span>
+            </button>
+            <div class="faq-answer">
+              <p>Applivo takes a screenshot, transitions the status to PENDING, and sends you a notification so you can review or complete the step in one click.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              Can I change my resume profile anytime?
+              <span class="faq-arrow">▾</span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes. You can update your materials and preferences at any time, and new runs immediately incorporate your latest information.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================
+     FINAL HERO CTA SECTION
+     ======================================== -->
+<section class="section-final-cta" id="cta">
+  <div class="container">
+    <div class="final-cta-card reveal">
+      <div class="final-cta-content">
+        <div class="section-eyebrow">// YOUR NEXT CHAPTER</div>
+        <h2 class="final-cta-headline">
+          Give your ambition<br>
+          <span class="text-accent">a co-pilot.</span>
+        </h2>
+        <p class="final-cta-sub">The same career opportunities. A smarter, faster and more personal way to get there.</p>
+        
+        <div class="final-cta-buttons">
+          <a href="/login" class="btn-primary">Launch Applivo <span class="arrow">→</span></a>
+          <a href="/dashboard" class="btn-secondary">Explore Dashboard</a>
+        </div>
+      </div>
+
+      <div class="final-cta-visual">
+        <div class="final-cta-figure">
+          <img src="/static/images/ai_companion.jpg" alt="Applivo AI Career Companion" class="final-cta-img" loading="lazy">
+        </div>
+        <div class="final-floating-pill">
+          <strong>More opportunities</strong>
+          <span>More possibility</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================
+     FOOTER
+     ======================================== -->
+<footer class="footer-bar">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-mark">A</span>
+        <span class="logo-text">APPL<em>IV</em>O</span>
+      </div>
+
+      <div class="footer-links">
+        <a href="#experience">The experience</a>
+        <a href="#workflow">How it works</a>
+        <a href="#control">Your controls</a>
+        <a href="#faq">FAQ</a>
+      </div>
+
+      <div class="footer-social">
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+        </a>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+        </a>
+        <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16z"></path><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ========================================
+     SCRIPTS
+     ======================================== -->
+<script src="/static/js/app.js"></script>
+
+</body>
+</html>

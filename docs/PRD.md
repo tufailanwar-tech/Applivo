@@ -37,23 +37,45 @@
 - Filter jobs by user's preferred field and location
 
 ### 3.2 AI Job Matching & Scoring
-- Score each job description against user's resume (0–10) using Gemini 1.5 Flash
+- Score each job description against user's resume (0–10) using **Jev** (TypeSafe AI System-One decision model). Jev returns a typed `Score` (0–10) with confidence. Gemini is NOT used for scoring.
 - Only queue jobs scoring >= user-defined threshold (default: 6/10)
+- Intern-role yes/no gate: Jev also returns a typed `Yes/No` decision on whether the role is an internship before queuing.
 - Low-score jobs logged but skipped
 
-### 3.3 Automated Form Filling
-- Playwright engine fills standard fields:
-  - First name, last name, email, phone
-  - LinkedIn, GitHub, portfolio links
-  - Resume PDF upload
-  - Better Playwright waits for dynamic pages *(done)*
-  - Deterministic screenshot filenames before every submit *(done)*
-- Separate form handlers per platform:
-  - `greenhouse_handler.py`
-  - `lever_handler.py` *(selectors done)*
-  - `ashby_handler.py` *(new)*
+### 3.3 Automated Form Filling & Candidate Onboarding
+- **Two Entry Modes**:
+  - *Auto-Fill through Resume*: Upload PDF resume to parse and automatically pre-populate form fields.
+  - *Add Details Manually*: Step-by-step manual form filling.
+- **Application Materials & Upload Section**:
+  - PDF drag-and-drop / file selector with instant AI text and structured data extraction.
+  - Support for deleting / replacing uploaded resumes (for clean testing and iteration).
+  - Pre-submission resume PDF upload via Playwright for target job boards.
+- **Separated Education & Experience Architecture**:
+  - *Education Section*:
+    - College / University Name.
+    - College Location (City, State / Country).
+    - Degree / Field of Study.
+    - Graduation / Passing Year.
+  - *Professional Experience Section*:
+    - Toggle: "I don't have professional experience" (Fresher / Student option).
+    - If experienced: Years of experience, job title, and experience summary.
+    - If fresher / no experience: Highlights structured **Projects Section** (title, description, tech stack, demo links) to present portfolio work to recruiters.
+- **Identity & Web Profiles**:
+  - First name, last name, email, phone number, location.
+  - GitHub profile / ID and LinkedIn profile / ID prominently featured.
+  - Portfolio website URL.
+- **Universal Autocomplete Suggestions (<datalist>)**:
+  - Live suggestion datalists on form inputs: typing "h" suggests "HTML", "Hibernate", "Haskell"; same for colleges, locations, degrees, roles, technologies.
+- **Career Preferences & Work Mode Multi-Select**:
+  - Multi-select checkboxes for Work Mode: Remote, Hybrid, On-site (user can select one, multiple, or all).
+  - Target roles, target locations, and employment type (Full-time, Internship, Contract, Part-time).
+- **Playwright Submission Engine**:
+  - Standard field mapping across Greenhouse, Lever, and Ashby.
+  - Better Playwright waits for dynamic pages *(done)*.
+  - Deterministic screenshot filenames before every submit *(done)*.
 
 ### 3.4 Gemini Custom Question Answering *(new)*
+*(Gemini's only remaining role.)* Jev handles scoring and intern-role classification. Gemini (`gemini-3.5-flash` via `google-genai` SDK) is used exclusively here for generating free-text answers to custom application questions.
 - Detect custom text fields not in standard field mapping
 - Send question + user profile to Gemini with strict prompt:
   *"Answer only using the provided profile data. If information is not available, return UNKNOWN."*
@@ -137,18 +159,11 @@
 
 ---
 
-## 7. Deployment Plan *(new)*
-
-| Service | Platform | Cost |
-|---|---|---|
-| Python FastAPI + Playwright | Railway | Free tier |
-| React Dashboard | Vercel | Free |
-| PostgreSQL | Supabase | Free tier |
-| Domain (optional) | Any registrar | ~$10/year |
-
-- Dockerized with `Dockerfile` per service and `docker-compose.yml`
-- All secrets managed via platform environment variables
-- First live test: daily limit set to 5 for monitoring
+## 7. Deployment
+This is a single-stack local application. No cloud deployment is planned for v1.
+- Runtime: Python 3.10+, SQLite (`app.db`), Playwright, FastAPI (`src/dashboard.py`), Telegram Bot.
+- All secrets in `.env` (never committed).
+- First live test uses `daily_apply_limit: 5` for monitoring.
 
 ---
 
@@ -169,19 +184,25 @@
 | Phase | Tasks | Status |
 |---|---|---|
 | Core automation | 1–12 | ✅ Done |
-| Gemini Q&A + new collectors | 13–15 | ⏳ Remaining |
-| Dashboard improvements | 16–17 | ⏳ Remaining |
-| Security + auth | 18–19 | ⏳ Remaining |
-| Tests | 20 | ⏳ Remaining |
-| Deployment | 21 | ⏳ Remaining |
+| Gemini Q&A + collectors | 13–15 | ✅ Done |
+| Dashboard & retry handling | 16–17 | ✅ Done |
+| Security + auth | 18–19 | ✅ Done |
+| Test suite | 20 | ✅ Done |
+| Docker & deployment | 21 | ✅ Done |
+| SDK modernization & board fix | 22–24 | ✅ Done |
+| UI overhaul & AI flight deck | 25–29 | ✅ Done |
+| Discovery & manual tracking | 30 | ✅ Done |
+| Profile & Onboarding Upgrade | 31 | ✅ Done |
+| Document & pre-live fixes | 32–36 | 🔲 Planned |
+| Jev integration | 37–39 | 🔲 Planned |
 
-**Overall: 12/21 tasks complete (~57%)**
+**Tasks 1–31 Complete & Verified. Tasks 32–39 Planned.**
 
 ---
 
 ## 10. Success Metrics
 
-- User applies to 20+ jobs per day with zero manual effort
+- 5 jobs per day (first live run limit); scale after audit.
 - Less than 5% failure rate on Greenhouse / Lever / Ashby forms
 - Pending rate under 15% of total applications
 - Custom questions answered correctly from profile > 80% of the time

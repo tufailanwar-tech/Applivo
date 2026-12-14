@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Applivo Dashboard</title>
+  <meta name="description" content="Applivo Dashboard — manage your automated job applications, review matches, and track progress.">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="dash-layout">
+  <!-- Sidebar -->
+  <aside class="dash-sidebar" aria-label="Dashboard sidebar">
+    <div class="dash-sidebar-header">
+      <a href="/" class="dash-sidebar-logo" aria-label="Applivo Home">APPL<em>IV</em>O</a>
+    </div>
+    <nav class="dash-nav" aria-label="Dashboard navigation">
+      <a href="/dashboard" class="{active_overview}" id="nav-overview">
+        <svg class="dash-nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        <span>Overview</span>
+      </a>
+      <a href="/dashboard/jobs" class="{active_jobs}" id="nav-jobs">
+        <svg class="dash-nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span>Discover Jobs</span>
+      </a>
+      <a href="/dashboard/applications" class="{active_applications}" id="nav-apps">
+        <svg class="dash-nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span>Automated</span>
+      </a>
+      <a href="/dashboard/manual" class="{active_manual}" id="nav-manual">
+        <svg class="dash-nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="m9 14 2 2 4-4"/></svg>
+        <span>Manual Tracking</span>
+      </a>
+      <a href="/dashboard/profile" class="{active_profile}" id="nav-profile">
+        <svg class="dash-nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Profile</span>
+      </a>
+      <a href="/dashboard/settings" class="{active_settings}" id="nav-settings">
+        <svg class="dash-nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Settings</span>
+      </a>
+      <div class="dash-nav-bottom">
+        <a href="/" class="dash-nav-back">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          <span>Back to site</span>
+        </a>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="dash-main">
+    <div class="dash-content-container">
+      {page_content}
+    </div>
+  </main>
+</div>
+
+<script src="/static/js/app.js"></script>
+<script>
+  // Dashboard-specific JS
+  async function resolveApp(appId, newStatus) {{
+    try {{
+      const res = await fetch(`/api/resolve/${{appId}}?status=${{newStatus}}`, {{ method: 'POST' }});
+      if (res.ok) window.location.reload();
+      else alert('Failed to update status');
+    }} catch (err) {{ console.error(err); }}
+  }}
+
+  async function recordManual(appId, outcome) {{
+    try {{
+      const res = await fetch(`/api/manual-outcome/${{appId}}?outcome=${{outcome}}`, {{ method: 'POST' }});
+      if (res.ok) window.location.reload();
+      else alert('Failed to update manual outcome');
+    }} catch (err) {{ console.error(err); }}
+  }}
+
+  // Filter tabs
+  function filterTab(status, btn) {{
+    if (btn) {{
+      document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }}
+    document.querySelectorAll('.dash-table tbody tr').forEach(r => {{
+      const rs = r.getAttribute('data-status');
+      r.style.display = (status === 'ALL' || rs === status || (status === 'FAILED' && (rs === 'FAILED' || rs === 'PERMANENT_FAIL'))) ? '' : 'none';
+    }});
+  }}
+
+  function filterJobs() {{
+    const q = (document.getElementById('job-search')?.value || '').toLowerCase().trim();
+    const activeTab = document.querySelector('.job-tab.active')?.getAttribute('data-tab') || 'all';
+    document.querySelectorAll('#jobs-table-body tr').forEach(row => {{
+      const searchData = (row.getAttribute('data-search') || '').toLowerCase();
+      const method = row.getAttribute('data-method') || '';
+      const loc = row.getAttribute('data-loc') || '';
+      const emp = row.getAttribute('data-emp') || '';
+      
+      let matchesSearch = !q || searchData.includes(q);
+      let matchesTab = true;
+      if (activeTab === 'remote') matchesTab = loc.includes('remote');
+      else if (activeTab === 'auto') matchesTab = method === 'auto';
+      else if (activeTab === 'manual') matchesTab = method === 'manual';
+      else if (activeTab === 'fulltime') matchesTab = emp.includes('full');
+      
+      row.style.display = (matchesSearch && matchesTab) ? '' : 'none';
+    }});
+  }}
+
+  function setJobTab(tab, btn) {{
+    if (btn) {{
+      document.querySelectorAll('.job-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }}
+    filterJobs();
+  }}
+
+  function openScreenshotModal(src, title) {{
+    const modal = document.getElementById('ss-modal');
+    const img = document.getElementById('ss-modal-img');
+    const ttl = document.getElementById('ss-modal-title');
+    const link = document.getElementById('ss-modal-external');
+    if (!modal || !img) return;
+    img.src = src;
+    if (ttl) ttl.textContent = title || 'Pre-submission Screenshot';
+    if (link) link.href = src;
+    modal.classList.add('open');
+  }}
+
+  function closeScreenshotModal() {{
+    const modal = document.getElementById('ss-modal');
+    if (modal) modal.classList.remove('open');
+  }}
+
+  document.addEventListener('keydown', (e) => {{
+    if (e.key === 'Escape') closeScreenshotModal();
+  }});
+</script>
+
+<div id="ss-modal" class="ss-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ss-modal-title" onclick="if (event.target === this) closeScreenshotModal()">
+  <div class="ss-modal-card">
+    <div class="ss-modal-header">
+      <span id="ss-modal-title" class="ss-modal-title">Pre-submission Screenshot</span>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <a id="ss-modal-external" href="#" target="_blank" class="ss-modal-close" style="text-decoration:none;">Open Full ↗</a>
+        <button type="button" class="ss-modal-close" onclick="closeScreenshotModal()">Close</button>
+      </div>
+    </div>
+    <div class="ss-modal-body">
+      <img id="ss-modal-img" class="ss-modal-img" src="" alt="Application form screenshot preview">
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

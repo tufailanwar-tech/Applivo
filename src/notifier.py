@@ -2,6 +2,12 @@ import os
 import json
 import urllib.request
 import urllib.parse
+from html import escape
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
 
 def send_telegram_message(message: str, bot_token: str = None, chat_id: str = None) -> bool:
     """Send alert notification to Telegram via Bot API."""
@@ -28,10 +34,10 @@ def notify_pending_job(company: str, job_title: str, reason: str, job_url: str =
     """Notify user of a job requiring human intervention (CAPTCHA / unknown field)."""
     msg = (
         f"⚠️ <b>Action Required: PENDING Job Application</b>\n\n"
-        f"<b>Company:</b> {company}\n"
-        f"<b>Title:</b> {job_title}\n"
-        f"<b>Reason:</b> {reason}\n"
-        f"<b>URL:</b> {job_url}\n\n"
+        f"<b>Company:</b> {escape(company)}\n"
+        f"<b>Title:</b> {escape(job_title)}\n"
+        f"<b>Reason:</b> {escape(reason)}\n"
+        f"<b>URL:</b> {escape(job_url)}\n\n"
         f"👉 Check your dashboard to resolve."
     )
     return send_telegram_message(msg)

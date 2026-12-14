@@ -91,5 +91,59 @@ class TestCustomQuestions(unittest.TestCase):
         self.assertIn("Describe your experience with distributed systems", reason)
         mock_page.screenshot.assert_called()
 
+    def test_detect_custom_question_ignores_country_dropdown(self):
+        """Standard country dropdown / input should not be flagged as a custom question."""
+        page = MagicMock()
+        country_el = MagicMock()
+        country_el.is_visible.return_value = True
+        country_el.get_attribute.side_effect = lambda attr: "country" if attr in ("id", "name") else ("text" if attr == "type" else None)
+        country_el.evaluate.return_value = "Country"
+
+        page.query_selector_all.return_value = [country_el]
+        self.assertIsNone(detect_custom_question(page))
+
+    def test_detect_custom_question_ignores_search_and_filters(self):
+        """Search boxes, keyword filters, and department filters should not be flagged as custom questions."""
+        page = MagicMock()
+        search_box = MagicMock()
+        search_box.is_visible.return_value = True
+        search_box.get_attribute.side_effect = lambda attr: "keyword-filter" if attr == "id" else ("Search" if attr in ("placeholder", "aria-label") else ("text" if attr == "type" else None))
+        search_box.evaluate.return_value = "Search"
+
+        dept_filter = MagicMock()
+        dept_filter.is_visible.return_value = True
+        dept_filter.get_attribute.side_effect = lambda attr: "department-filter" if attr == "id" else ("select" if attr == "type" else None)
+        dept_filter.evaluate.return_value = "Department"
+
+        page.query_selector_all.return_value = [search_box, dept_filter]
+        self.assertIsNone(detect_custom_question(page))
+
+    def test_apply_to_job_fills_country(self):
+        """apply_to_job should fill country when #country is present."""
+        mock_playwright_mod = MagicMock()
+        mock_p_instance = MagicMock()
+        mock_playwright_mod.sync_playwright.return_value.__enter__.return_value = mock_p_instance
+        mock_browser = MagicMock()
+        mock_p_instance.chromium.launch.return_value = mock_browser
+        mock_page = MagicMock()
+        mock_browser.new_page.return_value = mock_page
+
+        mock_page.query_selector.side_effect = lambda sel: MagicMock() if ("#country" in sel or "submit" in sel) else None
+        mock_page.query_selector_all.return_value = []
+
+        profile = {
+            "first_name": "Md Tufail",
+            "last_name": "Anwar",
+            "email": "test@example.com",
+            "location": "Vadodara, Gujarat, India"
+        }
+
+        with patch.dict("sys.modules", {"playwright.sync_api": mock_playwright_mod}):
+            status, reason, ss = apply_to_job("https://job-boards.greenhouse.io/gitlab/jobs/123", profile, dry_run=False)
+
+        mock_page.fill.assert_any_call("#country", "India")
+        mock_page.keyboard.press.assert_called_with("Enter")
+        self.assertEqual(status, "APPLIED")
+
 if __name__ == "__main__":
     unittest.main()
